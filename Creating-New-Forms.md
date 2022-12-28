@@ -34,6 +34,8 @@ public class LSSJ4Buff : Transformation
             attackDrainMulti = 1.70f; // Extra Ki usage multiplier, higher value means you use more Ki on ki attacks
             baseDefenceBonus = 41; // Bonus to defense
 
+            Stackable = false; // This form cannot be stacked with other forms.
+
             base.SetStaticDefaults(); // ALWAYS call this somewhere in your SetStaticDefaults()!
         }
 }
