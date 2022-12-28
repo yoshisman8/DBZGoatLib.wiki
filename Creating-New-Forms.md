@@ -131,7 +131,7 @@ public static void OnTransform(Player player)
 public static void PostTransform(Player player)
 {
     MyPlayer myPlayer = player.GetModPlayer<MyPlayer>();
-    myPlayer.IsLSSJ4 = true;
+    myPlayer.IsLSSJ4 = false;
 }
 ```
 
