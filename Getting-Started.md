@@ -15,4 +15,4 @@ modReferences = DBZGoatLib
 
 Now that you've set this up, you can begin the process of assembling your new saiyan forms! 
 
-### Onto [Defining Saiyan Forms]() 
+### Onto [Creating Saiyan Forms](https://github.com/yoshisman8/DBZGoatLib/wiki/Creating-New-Forms) 
