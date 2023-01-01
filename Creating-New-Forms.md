@@ -171,7 +171,7 @@ public class MyMod : Mod
 
   public override void Load()
   {
-    TransformationHandler.Register(LSSJ4Buff.LSSJ4BuffInfo);
+    TransformationHandler.RegisterTransformation(LSSJ4Buff.LSSJ4BuffInfo);
   }
   
   public override void Unload()
@@ -180,3 +180,31 @@ public class MyMod : Mod
   }
 }
 ```
+
+## Step 4 - Entering a Transformation
+Goatlib (as of yet) does not provide a custom UI for your transformations, nor does it provide with logic for entering and existing transformations. Instead you must tell GoatLib when and where to enter your new form. This can easily be done with the following method:
+
+```csharp
+TransformationHandler.Transform(Player, TransformationInfo)
+```
+
+This method simply takes in 2 parameters: a `Player` instance for the player being transformed and a `TransformationInfo` struct with the transformation in question. You are free to perform as complex or as simple logic as needed. Just remember that you must also tell GoatLib when to end transformations using `TransformationHandler.ClearTransformations(Player)` or `TransformationHandler.EndTranformation(Player, TransformationInfo)`. 
+
+Here is an example of a `ProcessTriggers()` override which you could feasibly do inside of a `ModPlayer` class in your own mod:
+
+
+```csharp
+public override void ProcessTriggers(TriggersSet triggersSet)
+{
+    if (TransformationHandler.TransformKey.JustPressed)
+    {
+        TransformationHandler.Transform(Player, LSSJ4Buff.LSSJ4Info);
+    }
+    else if (TransformationHandler.PowerDownKey.JustPressed)
+    {
+        TransformationHandler.ClearTransformations(Player);
+    }
+}
+```
+
+This simple code will attempt to transform the user into our example LSSJ4 form, however it will only actually execute the transformation if that form's criteria are met as defined by our CanTransform() delegate we made earlier.
