@@ -60,7 +60,7 @@ TransformationInfo is a Struct, a read-only piece of data which simply stores al
 |onTransform|Action<Player>|The second delegate, it's a method or function which is run after the player successfully enters this form. Useful for flipping variables on, starting timers, playing special sounds, and anything really.|
 |postTransform|Action<Player>|The last delegate, it's a method or function which is run after the user exits this form. Useful for turning variables off, ending timers, playing special messages or sound effects, and any other myriad uses.|
 |animationData|AnimationData|This is another Struct that holds all of the data related to this transformation's animations. Let's take a look at that now.|
-|KiBarGradient|Gradient|The color which the Ki Bar changes to when this form is active. Set to Null to keep the bar the same. See [Gradients]() for more info on defining and creating Gradients.|
+|KiBarGradient|Gradient|The color which the Ki Bar changes to when this form is active. Set to Null to keep the bar the same. See [Creating Gradients](https://github.com/yoshisman8/DBZGoatLib/wiki/Creating-Gradients) for more info on defining and creating Gradients.|
 
 
 ### AnimationData
