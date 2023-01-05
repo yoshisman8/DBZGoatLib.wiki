@@ -60,6 +60,7 @@ TransformationInfo is a Struct, a read-only piece of data which simply stores al
 |onTransform|Action<Player>|The second delegate, it's a method or function which is run after the player successfully enters this form. Useful for flipping variables on, starting timers, playing special sounds, and anything really.|
 |postTransform|Action<Player>|The last delegate, it's a method or function which is run after the user exits this form. Useful for turning variables off, ending timers, playing special messages or sound effects, and any other myriad uses.|
 |animationData|AnimationData|This is another Struct that holds all of the data related to this transformation's animations. Let's take a look at that now.|
+|KiBarGradient|Gradient|The color which the Ki Bar changes to when this form is active. Set to Null to keep the bar the same. See [Gradients]() for more info on defining and creating Gradients.|
 
 
 ### AnimationData
@@ -112,7 +113,7 @@ public static bool CanTransform(Player player)
       return false;
 
     // We are handwaving the process of checking for LSSJ3 as this is not the scope of this guide. 
-    // For the sake of this example, we are assuming you know how to read into DBT's assembly to find this information yourself.
+    // For the sake of this example, we assume you know how to read into DBT's assembly to find this information yourself.
     if (myPlayer.IsLSSJ3 == false)
       return false; 
 
@@ -181,8 +182,10 @@ public class MyMod : Mod
 }
 ```
 
-## Step 4 - Entering a Transformation
-Goatlib (as of yet) does not provide a custom UI for your transformations, nor does it provide with logic for entering and existing transformations. Instead you must tell GoatLib when and where to enter your new form. This can easily be done with the following method:
+## Step 4A - [Adding your form to the Transformation Menu]()
+
+## Step 4B - Entering a Transformation Mually
+Sometimes, a transformation isn't meant to be accessible through the transformation menu. Perhaps this form has its own Keybind, or you access it automatically when a criterion is met. Regardless of when this condition is met, to start a transformation all you must do is call the following method:
 
 ```csharp
 TransformationHandler.Transform(Player, TransformationInfo)
@@ -196,15 +199,14 @@ Here is an example of a `ProcessTriggers()` override which you could feasibly do
 ```csharp
 public override void ProcessTriggers(TriggersSet triggersSet)
 {
-    if (TransformationHandler.TransformKey.JustPressed)
+    if (MyPlayerClass.MySpecialHotkey.JustPressed)
     {
-        TransformationHandler.Transform(Player, LSSJ4Buff.LSSJ4Info);
-    }
-    else if (TransformationHandler.PowerDownKey.JustPressed)
-    {
-        TransformationHandler.ClearTransformations(Player);
+        if (!TransformationHandler.IsTransformed(Player)) {
+            TransformationHandler.Transform(Player, LSSJ4.LSSJ4Info);
+        else
+            TransformationHandler.EndTransformation(Player, LSSJ4.LSSJ4Info);
     }
 }
 ```
 
-This simple code will attempt to transform the user into our example LSSJ4 form, however it will only actually execute the transformation if that form's criteria are met as defined by our CanTransform() delegate we made earlier.
+This simple code will attempt to transform the user into our example LSSJ4 form when a special hotkey is pressed, however it will only actually execute the transformation if that form's criteria are met as defined by our CanTransform() delegate we made earlier.
