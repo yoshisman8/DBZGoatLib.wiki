@@ -182,7 +182,7 @@ public class MyMod : Mod
 }
 ```
 
-## Step 4A - [Adding your form to the Transformation Menu](https://github.com/yoshisman8/DBZGoatLib/wiki/Defining-Custom-Transformation-Menus)
+## Step 4A - [Adding your form to the Transformation Menu](https://github.com/yoshisman8/DBZGoatLib/wiki/Creating-Custom-Transformation-Menus)
 
 ## Step 4B - Entering a Transformation Mually
 Sometimes, a transformation isn't meant to be accessible through the transformation menu. Perhaps this form has its own Keybind, or you access it automatically when a criterion is met. Regardless of when this condition is met, to start a transformation all you must do is call the following method:
