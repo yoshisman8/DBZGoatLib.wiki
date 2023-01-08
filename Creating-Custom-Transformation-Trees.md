@@ -31,10 +31,17 @@ public override string Name() => "LSSJ Partial Tree";
 ```
 
 ### Complete()
-This method returns a boolean which tells GoatLib whether this is a complete tree (True) or a partial ree (False). 
+This method returns a boolean that tells GoatLib whether this is a complete tree (True) or a partial ree (False). 
 
 ```csharp
 public override bool Complete() => false;
+```
+
+### Condition()
+This method returns a boolean that tells GoatLib whether the player can view this tree or not. Returning true unless your tree has a special condition for being viewed.
+
+```csharp
+public override bool Condition(Player player) => true;
 ```
 
 ### Nodes()
