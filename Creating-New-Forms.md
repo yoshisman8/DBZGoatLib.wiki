@@ -113,15 +113,14 @@ public override bool CanTransform(Player player)
 ### OnTransform()
 This is the second method. Each time the player *successfully* enters this form, this method is run. This method is intended to be used for flipping variables, activating timers, or otherwise performing background logic.
 
-```
+```csharp
 public override void OnTransform(Player player) => 
     player.GetModPlayer<MyModPlayer>().LSSJ4Active = true;
 ```
-
 ### PostTransform()
 This is the last method. Each time the player exits this form, this method is run. Much like OnTransform(), this method is meant for logic. Such as turning flags off, stopping timers, and other background processes. 
 
-```
+```csharp
 public override void OnTransform(Player player) => 
     player.GetModPlayer<MyModPlayer>().LSSJ4Active = false;
 ```
