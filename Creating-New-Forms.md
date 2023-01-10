@@ -151,7 +151,7 @@ And that's that for your buff! You do not have to implement your own Update() or
 
 ## Step 3A - [Adding your form to the Transformation Menu](https://github.com/yoshisman8/DBZGoatLib/wiki/Creating-Custom-Transformation-Menus)
 
-## Step 3B - Entering a Transformation Mually
+## Step 3B - Entering a Transformation Manually
 Sometimes, a transformation isn't meant to be accessible through the transformation menu. Perhaps this form has its own Keybind, or you access it automatically when a criterion is met. Regardless of when this condition is met, to start a transformation all you must do is call the following method:
 
 ```csharp
