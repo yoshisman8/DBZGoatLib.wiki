@@ -177,3 +177,19 @@ public override void ProcessTriggers(TriggersSet triggersSet)
 ```
 
 This simple code will attempt to transform the user into our example LSSJ4 form when a special hotkey is pressed, however it will only actually execute the transformation if that form's criteria are met as defined by our CanTransform() delegate we made earlier.
+
+## Step 4 - Localization
+As of v1.4.4 of tModLoader, hard-coded strings are bad and should be avoided. Instead, you must set up a localization file which will contain the name of your transformation. This should be placed inside your `Localization` folder in your Mod's main directory. Refer to [tModLoader's Localization Guide](https://github.com/tModLoader/tModLoader/wiki/Localization) for more help.
+
+```hjson
+Mods: {
+	YourMod: {
+		Buffs: {
+			MyFormBuff: {
+				DisplayName: Super Saiyan Example
+				Tooltip: This line is overwritten in code, but must be defined anyways.
+			}
+		}
+	}
+}
+```
